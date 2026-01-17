@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESPN Fantasy Football Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <i class="fas fa-football-ball"></i>
+                <h1>ESPN Fantasy Football</h1>
+            </div>
+            <p class="subtitle">League Dashboard</p>
+        </div>
+    </header>
+
+    <!-- Configuration Section -->
+    <section class="config-section">
+        <div class="container">
+            <div class="config-card">
+                <h2><i class="fas fa-cog"></i> League Configuration</h2>
+                <p class="helper-text">Enter your ESPN Fantasy Football league details to load standings</p>
+                <form id="configForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="leagueId">League ID</label>
+                            <input type="text" id="leagueId" placeholder="e.g., 123456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="seasonYear">Season Year</label>
+                            <input type="number" id="seasonYear" placeholder="e.g., 2024" value="2024" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="swid">SWID Cookie (Optional - for private leagues)</label>
+                        <input type="text" id="swid" placeholder="Leave blank for public leagues">
+                    </div>
+                    <div class="form-group">
+                        <label for="espnS2">ESPN_S2 Cookie (Optional - for private leagues)</label>
+                        <input type="text" id="espnS2" placeholder="Leave blank for public leagues">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Load League Data
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Loading league data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="error-state hidden">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Oops! Something went wrong</h3>
+        <p id="errorMessage"></p>
+        <button class="btn btn-secondary" onclick="location.reload()">Try Again</button>
+    </div>
+
+    <!-- Standings Section -->
+    <section id="standingsSection" class="standings-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-trophy"></i> League Standings</h2>
+                <div class="league-info" id="leagueInfo"></div>
+            </div>
+            <div class="standings-container">
+                <table class="standings-table">
+                    <thead>
+                        <tr>
+                            <th class="rank-col">Rank</th>
+                            <th class="team-col">Team</th>
+                            <th class="stat-col">W-L-T</th>
+                            <th class="stat-col">Win %</th>
+                            <th class="stat-col">PF</th>
+                            <th class="stat-col">PA</th>
+                            <th class="stat-col">Diff</th>
+                            <th class="stat-col">Streak</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <!-- Standings will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructions Section -->
+    <section class="instructions-section">
+        <div class="container">
+            <div class="instructions-card">
+                <h3><i class="fas fa-info-circle"></i> How to Use</h3>
+                <ol>
+                    <li><strong>League ID:</strong> Find this in your ESPN league URL (e.g., fantasy.espn.com/football/league?leagueId=<strong>123456</strong>)</li>
+                    <li><strong>Season Year:</strong> Enter the year of the season you want to view</li>
+                    <li><strong>Private Leagues:</strong> If your league is private, you'll need to provide SWID and ESPN_S2 cookies from your browser:
+                        <ul>
+                            <li>Open ESPN Fantasy Football in your browser while logged in</li>
+                            <li>Press F12 to open Developer Tools</li>
+                            <li>Go to Application/Storage → Cookies → espn.com</li>
+                            <li>Copy the values for <code>SWID</code> and <code>espn_s2</code></li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>ESPN Fantasy Football Dashboard &copy; 2026 | Data from ESPN API</p>
+            <p class="disclaimer">Not affiliated with ESPN. For personal use only.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
